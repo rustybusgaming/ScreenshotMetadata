@@ -19,7 +19,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The settings screen for Minecraft 26.4 and later, used by the ModMenu integration.
+ * The settings screen for Minecraft 26.4 and later, shared by the ModMenu integration
+ * (Fabric) and NeoForge's mod list config button.
  * 26.4 dropped the mouse and delta arguments from Screen's render hooks; otherwise
  * this is the same screen as src/mojang_screen_26_3. Keep the two in step.
  */
