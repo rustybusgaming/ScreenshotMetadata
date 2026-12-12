@@ -37,12 +37,14 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
 
 // The metadata writers and the config are the same code the Fabric builds use.
 // NeoForge runs on Mojang's names, so the screenshot mixin is the one in src/mojang
-// that Fabric uses on Minecraft 26; src/mojang26 + src/mojang_screen_26_3, or
+// that Fabric uses on Minecraft 26; src/mojang26 + src/mojang_screen_26_3 (or _26_4), or
 // src/mojang121, supply the version-specific bits (MinecraftCompat and the config
 // screen). Only the ModMenu
 // glue is left out.
-// NeoForge has no 26.4 build yet, so every 26.x profile uses the 26.1-26.3 screen.
-def versionSources = isMc26 ? ['../src/mojang26/java', '../src/mojang_screen_26_3/java'] : ['../src/mojang121/java']
+// 26.4 changed Screen's render hooks, so a profile picks its config-screen copy with
+// <profile>_screen_api, as in the main build (26_3 unless it says otherwise).
+def screenApi = project.findProperty("${mcProfile}_screen_api")?.toString() ?: '26_3'
+def versionSources = isMc26 ? ['../src/mojang26/java', "../src/mojang_screen_${screenApi}/java"] : ['../src/mojang121/java']
 sourceSets {
 	main {
 		java {

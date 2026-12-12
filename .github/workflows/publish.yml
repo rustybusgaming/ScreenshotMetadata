@@ -33,6 +33,7 @@ on:
           - mc26_1_2
           - mc26_2
           - mc26_3
+          - mc26_4
       version:
         description: 'Version to publish (optional override for mod_version)'
         required: false
@@ -88,6 +89,7 @@ jobs:
           - mc26_1_2
           - mc26_2
           - mc26_3
+          - mc26_4
     
     steps:
     - name: Checkout repository
@@ -143,6 +145,15 @@ jobs:
           exit 1
         fi
 
+        # Once that version has a full release (26.4 after 26.4-snapshot-10, say) its
+        # snapshots are obsolete and the release has its own profile; skip until the
+        # next line's snapshots start.
+        if echo "$game_json" | jq -e --arg v "$release_branch" '[.[] | select(.stable == true and .version == $v)] | length > 0' >/dev/null; then
+          echo "::notice::$release_branch is already released; the newest snapshot ($latest_snapshot_alias) is obsolete, so the beta profile is skipped."
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
         latest_fabric_version="$(echo "$fabric_metadata_xml" | grep -oE '<version>[^<]+' | sed 's/<version>//' | grep -E "\\+${release_branch}$" | sort -V | tail -n1)"
         if [ -z "$latest_fabric_version" ]; then
           echo "::error::Unable to resolve a Fabric API version for branch $release_branch"
@@ -155,7 +166,7 @@ jobs:
         echo "fabric_version=$latest_fabric_version" >> "$GITHUB_OUTPUT"
 
     - name: Build mod (${{ matrix.mc-profile }})
-      if: github.event_name != 'workflow_dispatch' || github.event.inputs.profile == 'all' || github.event.inputs.profile == matrix.mc-profile
+      if: (github.event_name != 'workflow_dispatch' || github.event.inputs.profile == 'all' || github.event.inputs.profile == matrix.mc-profile) && steps.beta_versions.outputs.skip != 'true'
       run: |
         EXTRA_VERSION_ARG=""
         if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.version }}" ]; then
@@ -169,7 +180,7 @@ jobs:
         ./gradlew clean build -PmcProfile=${{ matrix.mc-profile }} $EXTRA_VERSION_ARG $EXTRA_BETA_ARGS --no-configuration-cache
       
     - name: Publish to CurseForge and Modrinth (${{ matrix.mc-profile }})
-      if: github.event_name != 'workflow_dispatch' || github.event.inputs.profile == 'all' || github.event.inputs.profile == matrix.mc-profile
+      if: (github.event_name != 'workflow_dispatch' || github.event.inputs.profile == 'all' || github.event.inputs.profile == matrix.mc-profile) && steps.beta_versions.outputs.skip != 'true'
       run: |
         EXTRA_VERSION_ARG=""
         if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.version }}" ]; then
@@ -186,7 +197,7 @@ jobs:
         MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         
     - name: Upload build artifacts
-      if: github.event_name != 'workflow_dispatch' || github.event.inputs.profile == 'all' || github.event.inputs.profile == matrix.mc-profile
+      if: (github.event_name != 'workflow_dispatch' || github.event.inputs.profile == 'all' || github.event.inputs.profile == matrix.mc-profile) && steps.beta_versions.outputs.skip != 'true'
       uses: actions/upload-artifact@v7
       with:
         name: mod-jars-${{ matrix.mc-profile }}
@@ -217,6 +228,7 @@ jobs:
           - mc26_1_2
           - mc26_2
           - mc26_3
+          - mc26_4
 
     steps:
     - name: Checkout repository

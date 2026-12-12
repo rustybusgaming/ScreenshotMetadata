@@ -2,6 +2,21 @@
 
 All notable changes to the Screenshot Metadata Mod are documented here. This changelog focuses on functional changes to the mod itself.
 
+## [1.4.4] - 2026-12-12
+
+### Added
+- Minecraft 26.4 on Fabric (Fabric API 0.169.3, ModMenu 22.0.0-rc.1) and NeoForge
+  (`screenshotmetadata-neoforge-mc26.4-<version>.jar`). NeoForge only has beta builds
+  for 26.4 so far, so that jar is published as beta.
+
+### Changed
+- The 26.4 Fabric jar is not listed for Quilt yet: Quilt's metadata does not know 26.4,
+  so its installers cannot set up a 26.4 instance. A profile can opt out of the Quilt
+  listing with `<profile>_publish_quilt=false`.
+- The `beta` (snapshot) profile skips publishing while the newest snapshot belongs to a
+  version that is already released, as 26.4's snapshots now do, instead of uploading an
+  obsolete snapshot build. It resumes on its own with the next line's snapshots.
+
 ## [1.4.3] - 2026-11-07
 
 ### Added

@@ -46,9 +46,9 @@ When you take a screenshot, the mod creates:
 ## Installation
 
 ### Requirements
-- Minecraft 1.21.1 - 1.21.11, or 26.1 - 26.3
+- Minecraft 1.21.1 - 1.21.11, or 26.1 - 26.4
 - Fabric Loader — the minimum depends on your Minecraft version, and the jar
-  declares it: 0.19.3+ for 26.3, 0.18.4+ for 26.1 - 26.2, 0.17.3+ for 1.21.11,
+  declares it: 0.20.1+ for 26.4, 0.19.3+ for 26.3, 0.18.4+ for 26.1 - 26.2, 0.17.3+ for 1.21.11,
   0.16.0+ for the older 1.21.x builds
 - Fabric API
 - Java 21 or newer (Java 25 for the Minecraft 26 builds)
@@ -57,13 +57,15 @@ Download the jar that matches your Minecraft version; each one is named
 `screenshotmetadata-mc<version>-<mod version>.jar`.
 
 #### Quilt
-The Fabric jars run on Quilt Loader as they are (Quilt Loader 0.30+ reports itself
-to Fabric mods as Fabric Loader 0.19.5, which meets every jar's minimum). Use the
-same `screenshotmetadata-mc<version>-...jar` with Fabric API (or QFAPI, where it
-exists for your version). The metadata records `Quilt` as the loader.
+The Fabric jars for Minecraft 1.21.1 - 26.3 run on Quilt Loader as they are (Quilt
+Loader 0.30+ reports itself to Fabric mods as Fabric Loader 0.19.5, which meets those
+jars' minimums). Use the same `screenshotmetadata-mc<version>-...jar` with Fabric API
+(or QFAPI, where it exists for your version). The metadata records `Quilt` as the
+loader. 26.4 is not supported on Quilt yet: Quilt does not list 26.4, and the 26.4 jar
+needs Fabric Loader 0.20.1+.
 
 #### NeoForge
-- Minecraft 1.21.1, 1.21.3 - 1.21.11, or 26.1 - 26.3, with NeoForge for that version
+- Minecraft 1.21.1, 1.21.3 - 1.21.11, or 26.1 - 26.4, with NeoForge for that version
 - Jar: `screenshotmetadata-neoforge-mc<version>-<mod version>.jar`
 - No other mods needed; the settings screen opens from the **Config** button in
   NeoForge's mod list
@@ -71,7 +73,8 @@ exists for your version). The metadata records `Quilt` as the loader.
 
 There is no 1.21.2 jar: NeoForge only ever published one beta for 1.21.2 before
 moving to 1.21.3. 1.21.6, 1.21.7, 1.21.9, 26.1 and 26.1.1 never got a stable
-NeoForge release, so those jars are built against (and published as) beta.
+NeoForge release, and 26.4 has only betas so far, so those jars are built against
+(and published as) beta.
 
 #### Babric (Minecraft Beta 1.7.3)
 - A Babric instance (Fabric Loader 0.16+ on Babric's intermediary), Java 17+
@@ -166,7 +169,7 @@ cd screenshotmetadata
 | `mc1_21_1` ... `mc1_21_10` | 1.21.1 - 1.21.10 | 21 |
 | `beta` | the current snapshot (Modrinth only) | 25 |
 | `mc26_1`, `mc26_1_1`, `mc26_1_2` | 26.1, 26.1.1, 26.1.2 | 25 |
-| `mc26_2`, `mc26_3` | 26.2, 26.3 | 25 |
+| `mc26_2`, `mc26_3`, `mc26_4` | 26.2, 26.3, 26.4 | 25 |
 
 Babric and Better than Adventure! need different Loom setups (Babric's Loom
 extension; BTA's own loader and game manifest), so they are separate Gradle builds
@@ -194,7 +197,7 @@ cd screenshotmetadata
 | NeoForge profile | Minecraft | Java |
 | --- | --- | --- |
 | `mc1_21_1`, `mc1_21_3` ... `mc1_21_11` | 1.21.1, 1.21.3 - 1.21.11 | 21 |
-| `mc26_1`, `mc26_1_1`, `mc26_1_2`, `mc26_2`, `mc26_3` | 26.1 - 26.3 | 25 |
+| `mc26_1`, `mc26_1_1`, `mc26_1_2`, `mc26_2`, `mc26_3`, `mc26_4` | 26.1 - 26.4 | 25 |
 
 Like the main build, it needs Gradle on Java 25 with a JDK 21 also installed.
 Quilt needs no build of its own: the Fabric jars are published for Quilt as well.
@@ -228,7 +231,7 @@ src/mojang/java/... (Mojang names: Fabric on 26, NeoForge on 1.21.x and 26)
 - compat/: ModMenu integration (Fabric only)
 src/mojang26/java/...          (26.x: MinecraftCompat)
 src/mojang_screen_26_3/java/   (config screen for 26.1 - 26.3, Fabric and NeoForge)
-src/mojang_screen_26_4/java/   (config screen for 26.4 and the beta snapshot profile)
+src/mojang_screen_26_4/java/   (config screen for 26.4 and later, Fabric and NeoForge)
 src/mojang121/java/...         (1.21.x, NeoForge: MinecraftCompat and the config screen)
 
 neoforge/src/main/... (NeoForge entrypoint, Platform, neoforge.mods.toml)

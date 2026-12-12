@@ -12,7 +12,7 @@ plugins {
 }
 
 def supportedProfiles = ["stable", "beta",
-		"mc26_1", "mc26_1_1", "mc26_1_2", "mc26_2", "mc26_3",
+		"mc26_1", "mc26_1_1", "mc26_1_2", "mc26_2", "mc26_3", "mc26_4",
 		"mc1_21_1", "mc1_21_2", "mc1_21_3", "mc1_21_4", "mc1_21_5",
 		"mc1_21_6", "mc1_21_7", "mc1_21_8", "mc1_21_9", "mc1_21_10"]
 def mcProfile = providers.gradleProperty("mcProfile")
@@ -51,6 +51,9 @@ def artifactMinecraftLabel = minecraftVersion.replaceAll("[^0-9A-Za-z._-]", "-")
 // CurseForge only accepts Minecraft versions it already lists, and it adds new
 // snapshots long after Modrinth does, so a profile can opt out of it.
 def publishToCurseforge = (project.findProperty("${mcProfile}_publish_curseforge")?.toString() ?: "true").toBoolean()
+// Quilt Loader runs the Fabric jars, but only on Minecraft versions it knows; a
+// profile Quilt does not support yet sets <profile>_publish_quilt=false.
+def publishForQuilt = (project.findProperty("${mcProfile}_publish_quilt")?.toString() ?: "true").toBoolean()
 
 version = project.mod_version
 group = project.maven_group
@@ -191,7 +194,7 @@ publishMods {
 	modLoaders.add("fabric")
 	// Quilt Loader runs Fabric mods as-is (it reports itself as fabricloader 0.19.5,
 	// which meets every profile's minimum), so the same jar is listed for Quilt.
-	modLoaders.add("quilt")
+	if (publishForQuilt) modLoaders.add("quilt")
 
 	if (publishToCurseforge) curseforge {
 		projectId = project.curseforge_id

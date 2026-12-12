@@ -34,6 +34,7 @@ jobs:
           - mc1_21_2
           - mc1_21_1
           - mc26_3
+          - mc26_4
           - mc26_2
           - mc26_1_2
           - mc26_1_1
@@ -148,6 +149,7 @@ jobs:
           - mc26_1_2
           - mc26_2
           - mc26_3
+          - mc26_4
 
     steps:
     - name: Checkout repository
