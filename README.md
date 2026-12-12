@@ -207,7 +207,7 @@ apply to it. Those profiles set `mappings_channel=none` and build with Loom's
 no-remap plugin, which means the game, the mod and its dependencies all share one
 set of names. Everything up to 1.21.11 still builds against Yarn mappings as before.
 
-Gradle itself has to run on Java 25, because Fabric Loom 1.18 requires it. The
+Gradle itself has to run on Java 25, because Fabric Loom 1.19 requires it. The
 1.21.x profiles still *compile* against a Java 21 toolchain, so keep a JDK 21
 installed as well and Gradle will find it.
 
